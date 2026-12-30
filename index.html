@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tinydub: offline subtitles and dubbing</title>
+<meta name="description" content="tinydub turns one video into subtitles and a spoken dub in other languages, on one laptop, with no cloud. Hear the same scene in 12 languages.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tinydub: one video, twelve languages, one laptop">
+<meta property="og:description" content="Offline subtitles and dubbing. Hear the same scene in Hindi, Telugu, Tamil, Spanish, Japanese and more.">
+<meta property="og:site_name" content="tinydub">
+<meta property="og:url" content="https://tinydub.github.io/">
+<meta property="og:image" content="https://tinydub.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tinydub: one video, one laptop, twelve languages">
+<link rel="canonical" href="https://tinydub.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@vishnuchi">
+<meta name="theme-color" content="#3049e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233049e8'/%3E%3Crect x='5' y='16' width='22' height='4' fill='%23ffe14a'/%3E%3Crect x='9' y='22' width='14' height='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anek;src:url(assets/fonts/anek-latin.woff2);font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2190-2193,U+2212}
+@font-face{font-family:Anek;src:url(assets/fonts/anek-devanagari.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Anek;src:url(assets/fonts/anek-telugu.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Anek;src:url(assets/fonts/anek-tamil.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Anek;src:url(assets/fonts/anek-kannada.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0C80-0CFF}
+@font-face{font-family:Anek;src:url(assets/fonts/anek-malayalam.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F}
+@font-face{font-family:Anek;src:url(assets/fonts/anek-bangla.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0980-09FF}
+:root{color-scheme:light dark;--blue:#3049e8;--deep:#1c2fb4;--cap:#ffe14a;--bg:light-dark(#fff,#0e1020);--ink:light-dark(#10132a,#eef0ff);--mut:light-dark(#565b78,#a7acca);--line:light-dark(#d9dcec,#2c3050);--soft:light-dark(#eceffe,#181b33);--acc:light-dark(#3049e8,#93a3ff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Anek,"Hiragino Sans","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-stretch:112%;font-weight:750;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.4rem,4.9vw,4rem)}h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+h3{font-size:1.25rem;font-weight:700;line-height:1.2}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cap);outline-offset:3px;box-shadow:0 0 0 3px #10132a}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.in{max-width:1180px;margin:auto}
+.lede{font-size:1.18rem;max-width:62ch;margin-top:16px;color:var(--mut)}
+.note{font-size:.9rem;color:var(--mut);margin-top:18px;max-width:75ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;border-radius:6px;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);border:0}
+.btn.y{background:var(--cap);color:#10132a}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.08)}.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding-block:22px clamp(40px,5vw,72px)}
+header{display:flex;align-items:center;gap:8px 26px;font-weight:600}
+.logo{font-size:1.6rem;font-weight:800;font-stretch:112%;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.logo b{font-weight:800;background:var(--cap);color:#10132a;padding:0 .18em .02em;margin-left:.05em}
+header a:not(.logo){text-decoration:none;min-height:44px;display:flex;align-items:center}header a:not(.logo):hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin:clamp(20px,2.6vw,36px) 0 clamp(20px,2.2vw,30px)}
+.top p{font-size:1.18rem;max-width:44ch;color:#e4e8ff}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 304px;background:#0a0c1c;border-radius:10px;overflow:hidden}
+.screen{position:relative;aspect-ratio:16/9;background:#000;container-type:inline-size}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;inset:auto 4% 7%;text-align:center;pointer-events:none}
+.cap span{display:inline;background:#000d;color:var(--cap);font-weight:600;font-size:clamp(17px,4cqw,34px);line-height:1.5;padding:.12em .4em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap small{display:block;margin-top:8px;font-size:clamp(13px,1.9cqw,17px);color:#fff;text-shadow:0 1px 4px #000,0 0 2px #000}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;display:grid;place-items:center}
+.play i{width:clamp(64px,12cqw,104px);aspect-ratio:1;border-radius:50%;background:var(--cap);display:grid;place-items:center;transition:transform .15s;margin-bottom:8%}
+.play:hover i{transform:scale(1.07)}.play svg{width:38%;margin-left:8%}
+.on .play i{opacity:0}
+.langs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1px;background:#262a4d}
+.langs button{border:0;background:#0f1229;color:#fff;text-align:left;padding:8px 14px;min-height:58px;line-height:1.15}
+.langs b{display:block;font-size:1.2rem;font-weight:650;line-height:1.35}.langs span{font-size:.82rem;color:#b3b9e0}
+.langs button:hover{background:#1b2046}
+.langs [aria-pressed=true]{background:var(--cap);color:#10132a}.langs [aria-pressed=true] span{color:#10132a}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:14px;font-size:.92rem;color:#dfe4ff}
+/* timeline */
+.tl{margin-top:36px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.tlin{position:relative;min-width:820px;--l:150px}
+.tr{display:grid;grid-template-columns:var(--l) 1fr;border-bottom:1px solid var(--line)}.tr:last-of-type{border:0}
+.tr>div:first-child{padding:16px;border-right:1px solid var(--line);background:var(--bg)}
+.tr h3{font-size:1.1rem}.tr small{color:var(--mut);font-size:.84rem;display:block;line-height:1.3;margin-top:3px}
+.lane{position:relative;height:104px}
+.lane button{position:absolute;top:10px;bottom:10px;border:0;border-radius:5px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-align:left;padding:5px 8px;font-size:.86rem;line-height:1.25;overflow:hidden;display:block}
+.lane button.now{background:var(--cap);color:#10132a;box-shadow:none}
+.wv{position:absolute;inset:14px 0;width:100%;height:calc(100% - 28px)}
+.head{position:absolute;top:0;bottom:0;left:var(--l);right:0;pointer-events:none}.head i{position:absolute;top:0;bottom:0;width:2px;background:var(--acc)}
+/* numbers */
+.num{background:var(--blue);color:#fff}
+.num .lede,.num .note{color:#e4e8ff}
+.big{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 64px;margin-top:40px}
+.tot{font-size:clamp(4rem,10.5vw,8.4rem);font-weight:800;font-stretch:88%;letter-spacing:-.05em;line-height:.85;white-space:nowrap}
+.tot small{font-size:.38em;letter-spacing:-.02em;margin:0 .22em 0 .06em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:36px}
+.facts dt{font-size:1.9rem;font-weight:750;line-height:1.05;letter-spacing:-.02em}.facts dd{color:#dfe4ff;font-size:.98rem;line-height:1.35;margin-top:4px}
+.bars{position:relative;display:grid;gap:5px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 54px;gap:12px;align-items:center;line-height:1.5}
+.bar i{display:block;height:20px;background:#fff;border-radius:2px}.bar.src i{background:var(--cap)}.bar.src{margin-bottom:8px;font-weight:700}
+.bar span:last-child{text-align:right;font-weight:700}
+/* film, honest, cta */
+.film video{width:100%;aspect-ratio:16/9;border-radius:10px;margin-top:32px;background:#000;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 64px;margin-top:32px}
+.two li{list-style:none;padding:16px 0;border-top:1px solid var(--line)}.two li b{display:block;font-size:1.1rem}
+.cta{background:var(--cap);color:#10132a}.cta .lede{color:#3a3720}.cta .btn{background:#10132a;color:#fff}.cta .btn.o{background:none;color:#10132a}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:1.12rem}details p{padding-bottom:18px;max-width:70ch;color:var(--mut)}
+.scr{overflow-x:auto;padding-bottom:12px}table{border-collapse:collapse;width:100%;font-size:.94rem}td,th{text-align:left;padding:8px 16px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+footer{border-top:1px solid var(--line);font-size:.94rem;color:var(--mut)}footer.band{padding-block:28px 44px}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px}footer p{flex:1 1 420px}
+footer button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em}
+.ask{position:fixed;z-index:5;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100vw - 32px));background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:18px 20px;box-shadow:0 12px 40px #0005}
+.ask .btns{margin-top:14px}.ask .btn{min-height:44px;padding:4px 18px}[hidden]{display:none!important}
+@media(max-width:900px){.top,.big,.two{grid-template-columns:minmax(0,1fr)}.two{gap:0}.stage{grid-template-columns:minmax(0,1fr)}.langs{grid-template-columns:repeat(3,1fr)}.langs button{padding:8px 10px}}
+@media(max-width:560px){header a.h{display:none}.tlin{--l:104px;min-width:740px}.tr>div:first-child{padding:12px;position:sticky;left:0;z-index:2}.langs b{font-size:1.05rem}.stage{margin-inline:-16px;border-radius:0}.play i{width:52px;margin-bottom:16%}.bar{grid-template-columns:82px minmax(0,1fr) 50px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play i{transition:none}}
+</style>
+</head>
+<body>
+<section class="band hero" id="top"><div class="in">
+  <header><a class="logo" href="#top">tiny<b>dub</b></a><a class="h" href="#how">How it works</a><a class="h" href="#numbers">Numbers</a><a class="h" href="#film">Film</a><a href="#early">Early access</a></header>
+  <div class="top"><h1>One video. One&nbsp;laptop. Twelve&nbsp;languages.</h1><p>tinydub listens to a video, translates every line, and speaks it back in another language. All of it runs offline. Play the scene, then switch language while he is talking.</p></div>
+  <div class="stage" id="stage">
+    <div class="screen">
+      <video id="vid" src="assets/demo/clip.mp4" poster="assets/demo/poster.jpg" muted playsinline preload="metadata" aria-label="Clip: the first Earthrise photo from Artemis II"></video>
+      <div class="cap" id="cap"><span></span><small></small></div>
+      <button class="play" id="play" aria-label="Play the scene"><i><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1l18 10L1 21z" fill="#10132a"/></svg></i></button>
+    </div>
+    <div class="langs" id="langs" role="group" aria-label="Dub language"></div>
+  </div>
+  <div class="under"><span>Dubs and subtitles are machine-made and shown as they came out, mistakes included.</span><span>Clip: NASA Science, CC BY</span></div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <h2>What happens to each line</h2>
+  <p class="lede">This is the clip above, laid out on its real timings. Pick a language in the player and the lower tracks change. Select a line to hear it.</p>
+  <div class="tl" tabindex="0" role="region" aria-label="Pipeline timeline"><div class="tlin">
+    <div class="tr"><div><h3>Original</h3><small>The sound in the video</small></div><div class="lane"><svg class="wv" id="w0" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+    <div class="tr"><div><h3>Listen</h3><small>TinyASR writes the words and their times</small></div><div class="lane" id="l1"></div></div>
+    <div class="tr"><div><h3>Translate</h3><small>TinyTranslate, <span id="ln">Hindi</span></small></div><div class="lane" id="l2"></div></div>
+    <div class="tr"><div><h3>Speak</h3><small>Piper or Kokoro voice, fitted to each gap</small></div><div class="lane"><svg class="wv" id="w1" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+    <div class="head"><i id="ph"></i></div>
+  </div></div>
+  <p class="note">You get a standard .srt subtitle file and a dubbed video that keeps the original sound quietly underneath. For now, dubbing runs as a separate step, and who is speaking is marked by hand.</p>
+</div></section>
+
+<section class="band num" id="numbers"><div class="in">
+  <h2>Eleven dubs in under ten minutes</h2>
+  <p class="lede">The whole 3:07 NASA film, subtitled and dubbed into eleven languages on a MacBook Air (M3, 16 GB).</p>
+  <div class="big">
+    <div><div class="tot">9<small>min</small>31<small>s</small></div>
+      <dl class="facts"><div><dt>4 s</dt><dd>to turn 3 minutes of speech into text</dd></div><div><dt>6 s</dt><dd>from video to finished subtitles, per language</dd></div><div><dt>34 min</dt><dd>of dubbed video, 649 translated lines</dd></div><div><dt>815 MB</dt><dd>highest memory use; most languages stayed under 400 MB</dd></div></dl></div>
+    <div><div class="bars" id="bars"></div></div>
+  </div>
+  <p class="note">Each bar is subtitles, voices and the final video together, on the same scale as the film. Machine time only, one run each: checking, speaker marking and editing took longer. Hindi and Chinese use heavier voices.</p>
+</div></section>
+
+<section class="band film" id="film"><div class="in">
+  <h2>Watch the language change mid-story</h2>
+  <p class="lede">Two scientists talk about one photo of Earth. Every few seconds, the language switches.</p>
+  <video id="filmv" src="assets/relay.mp4" poster="assets/relay.jpg" controls playsinline preload="none"></video>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>What is good, and what is not yet</h2>
+  <div class="two">
+    <ul><li><b>Private by design</b>The models run on your computer. No upload, no account, no API key.</li><li><b>Built around Indian languages</b>Hindi, Telugu, Tamil, Kannada, Malayalam, Marathi and Bengali are in this demo.</li><li><b>Quick to run again</b>Most languages take about 35 seconds for a 3-minute video, so trying again costs little.</li></ul>
+    <ul><li><b>Translations still need a check</b>In one informal review of a real Telugu clip, a native speaker found about 75 to 80% of 43 lines usable. The other languages are not reviewed yet.</li><li><b>Voices are synthetic</b>They are stock voices. They do not copy the original speaker.</li><li><b>No lip sync, no download yet</b>tinydub is still being built.</li></ul>
+  </div>
+</div></section>
+
+<section class="band cta" id="early"><div class="in">
+  <h2>Have a video that needs another language?</h2>
+  <p class="lede">I am looking for a few creators, teachers and teams to try tinydub on real videos. Tell me the language and the length, and I will tell you honestly if it is ready for it.</p>
+  <div class="btns"><a class="btn" data-ev="contact_x" href="https://x.com/vishnuchi" target="_blank" rel="noopener">Message @vishnuchi on X</a><a class="btn o" data-ev="contact_linkedin" href="https://www.linkedin.com/in/vishnuchilamakuru" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn o" data-ev="coffee" href="https://buymeacoffee.com/vishnuchi" target="_blank" rel="noopener">Buy me a coffee</a></div>
+</div></section>
+
+<section class="band" id="questions"><div class="in">
+  <h2 style="margin-bottom:28px">Questions</h2>
+  <details><summary>Can I download it?</summary><p>Not yet. Early users come first, then a release. Follow the build on X to hear when.</p></details>
+  <details><summary>Is it open source?</summary><p>The models it builds on are open. tinydub itself is in private development for now.</p></details>
+  <details><summary>Which languages can it do?</summary><p>English plus the eleven in this demo have been run from end to end. The speech and translation models list many more, but a dub also needs a good voice with a clear licence.</p></details>
+  <details><summary>Does my video leave my computer?</summary><p>No. The models are downloaded once. After that, nothing is sent anywhere.</p></details>
+  <details id="credits"><summary>Credits and licences</summary>
+    <p>Video: “Artemis II Earthrise: Two Scientists, One Unforgettable View of Earth”, NASA Science, CC BY. Shortened, subtitled and dubbed here. NASA does not endorse tinydub. Speech and translation models: TinyASR and TinyTranslate by Dmytro Karaush, Apache-2.0. Speech tools: Piper and Kokoro. Typeface: Anek by Ek Type, OFL. tinydub is independent of all of them.</p>
+    <div class="scr"><table><thead><tr><th>Voices in the demo and film</th><th>Source</th><th>Licence</th></tr></thead><tbody id="vc"></tbody></table></div>
+    <p>The audio made with the CC BY-SA voices is shared under the same licence.</p></details>
+</div></section>
+
+<footer class="band"><div class="in"><p id="priv">This page sets no cookies and has no trackers.</p><button id="again" hidden>Change analytics choice</button><a href="https://x.com/vishnuchi">X</a><a href="https://www.linkedin.com/in/vishnuchilamakuru">LinkedIn</a></div></footer>
+<div class="ask" id="ask" role="dialog" aria-label="Analytics" hidden><b>May this site count your visit?</b><p>Google Analytics would set cookies to show me which languages people play. It stays off unless you allow it.</p><div class="btns"><button class="btn" id="yes">Allow</button><button class="btn o" id="no">No thanks</button></div></div>
+
+<script src="config.js"></script>
+<script src="assets/demo/data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),D=window.DEMO,V=$("vid"),A=new Audio(),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// code, own name, English name, seconds for subtitles + voices + final video
+const L=[["hi","हिन्दी","Hindi",78.5],["te","తెలుగు","Telugu",39.5],["ta","தமிழ்","Tamil",33.9],["kn","ಕನ್ನಡ","Kannada",38.1],["ml","മലയാളം","Malayalam",32.4],["mr","मराठी","Marathi",33.9],["bn","বাংলা","Bengali",32.6],["es","Español","Spanish",31.9],["de","Deutsch","German",32.2],["ja","日本語","Japanese",34.2],["zh","中文","Chinese",184],["en","English","Original"]];
+const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+const track=(n,p)=>window.gtag&&window.gtag("event",n,p||{});
+
+/* ---- analytics: loads only with an ID in config.js and the visitor's consent ---- */
+const ID=window.GA_ID,K="tinydub-analytics";
+const load=()=>{if(window.gtag)return;window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",ID);const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(ID);document.head.append(s)};
+if(ID){
+  $("priv").textContent="Google Analytics runs only if you allow it.";$("again").hidden=false;
+  const c=store(K);if(c==="yes")load();else if(c!=="no")$("ask").hidden=false;
+  $("yes").onclick=()=>{store(K,"yes");$("ask").hidden=true;load()};
+  $("no").onclick=()=>{const was=!!window.gtag;store(K,"no");$("ask").hidden=true;for(const x of document.cookie.split(";")){const n=x.split("=")[0].trim();if(n.startsWith("_ga"))for(const d of ["",";domain="+location.hostname])document.cookie=n+"=;max-age=0;path=/"+d}if(was)location.reload()};
+  $("again").onclick=()=>{$("ask").hidden=false;$("yes").focus()};
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a)track(a.dataset.ev)});
+$("filmv").addEventListener("play",()=>track("film_play"),{once:true});
+
+/* ---- player ---- */
+let cur="hi",on=false,tick=0;
+const file=l=>`assets/demo/${l}.m4a`,name=l=>L.find(x=>x[0]===l);
+$("langs").innerHTML=L.map(l=>`<button data-l="${l[0]}" aria-pressed="false"><b lang="${l[0]}">${l[1]}</b><span>${l[2]}</span></button>`).join("");
+const bars=w=>w.map((v,i)=>`<rect x="${i*4}" y="${50-v/2}" width="2.6" height="${Math.max(1.5,v)}"/>`).join("");
+const cues=(l,box)=>{box.innerHTML=D.cues.map((c,i)=>`<button data-i="${i}" lang="${l}" style="left:${c[0]/D.dur*100}%;width:${(c[1]-c[0])/D.dur*100}%"></button>`).join("");[...box.children].forEach((b,i)=>b.textContent=D.lang[l].t[i])};
+$("w0").innerHTML=bars(D.lang.en.w);$("w0").style.fill="var(--mut)";$("w1").style.fill="var(--acc)";cues("en",$("l1"));
+const at=t=>{let k=-1;D.cues.forEach((c,i)=>{if(t>=c[0]-.05)k=i});return k};
+const caption=(l,i)=>{const [s,m]=$("cap").children;s.textContent=i<0?"":D.lang[l].t[i];s.lang=l;m.textContent=i<0||l==="en"?"":D.lang.en.t[i]};
+const paint=()=>{const t=V.currentTime,i=at(t);caption(cur,i);$("ph").style.left=t/D.dur*100+"%";document.querySelectorAll(".lane button").forEach(b=>b.classList.toggle("now",+b.dataset.i===i))};
+const mark=l=>{cur=l;document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$("ln").textContent=l==="en"?"not needed":name(l)[2];cues(l,$("l2"));$("w1").innerHTML=bars(D.lang[l].w)};
+const ui=()=>{$("stage").classList.toggle("on",on);$("play").setAttribute("aria-label",on?"Pause the scene":"Play the scene")};
+const loop=()=>{if(!on)return;if(Math.abs(A.currentTime-V.currentTime)>.12&&!A.seeking&&!V.seeking)V.currentTime=A.currentTime;paint();requestAnimationFrame(loop)};
+let job=0;
+const play=async(l,t)=>{const j=++job;clearInterval(tick);tick=0;V.pause();
+  if(A.dataset.l!==l){A.src=file(l);A.dataset.l=l}
+  if(l!==cur)mark(l);
+  if(!on){on=true;ui();requestAnimationFrame(loop)}
+  try{A.currentTime=t;V.currentTime=t;await A.play();if(j!==job)return;if(Math.abs(A.currentTime-t)>.4)A.currentTime=t;V.currentTime=A.currentTime;await V.play()}catch(e){if(j===job){on=false;ui()}}};
+const stop=()=>{job++;on=false;A.pause();V.pause();ui();paint()};
+A.preload="auto";A.addEventListener("ended",()=>{stop();V.currentTime=0});
+$("play").onclick=()=>{if(on)return stop();const t=V.currentTime;track("demo_play",{language:cur});play(cur,tick||t>=D.dur-.4?0:t)};
+$("langs").onclick=e=>{const b=e.target.closest("button");if(!b)return;track("demo_language",{language:b.dataset.l});play(b.dataset.l,on?A.currentTime:tick||V.currentTime>=D.dur-.4?0:V.currentTime)};
+for(const x of ["l1","l2"])$(x).onclick=e=>{const b=e.target.closest("button");if(b)play(x==="l1"?"en":cur,D.cues[+b.dataset.i][0]-.1)};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&on)stop()});
+// Before the first play: the same line, in one language after another.
+mark(cur);paint();caption(cur,2);
+if(!calm){let k=0;tick=setInterval(()=>{k=(k+1)%11;mark(L[k][0]);caption(cur,2)},2200)}
+
+/* ---- numbers and credits ---- */
+$("bars").innerHTML=`<div class="bar src"><span>The film</span><i style="width:100%"></i><span>187 s</span></div>`+L.filter(l=>l[3]).sort((a,b)=>a[3]-b[3]).map(l=>`<div class="bar"><span>${l[2]}</span><i style="width:${l[3]/187*100}%"></i><span>${Math.round(l[3])} s</span></div>`).join("");
+$("vc").innerHTML=[["Hindi","Kokoro-82M (hexgrad)","Apache-2.0"],["Telugu","AI4Bharat IndicVoices-R; trained by PravalX","CC BY 4.0"],["Tamil, Kannada, Malayalam, Marathi","Google crowdsourced speech (OpenSLR)","CC BY-SA 4.0"],["Bengali","Google (OpenSLR 37) and CMU Indic","CC BY-SA 4.0 and CMU licence"],["Spanish","davefx; Sharvard corpus","CC0; CC BY 3.0"],["German","Thorsten; Kerstin","CC0"],["Japanese","Kokoro Speech Dataset","CC0"],["Chinese","Chaowen","CC0"]].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+}
+</script>
+</body>
+</html>
